@@ -1,32 +1,77 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AuthContext } from "../AuthContext";
-import { logout } from "../services/auth.api";
-import { login } from "../services/auth.api";
-import { register } from "../services/auth.api";
+import { getMe, logout, login, register } from "../services/auth.api";
 
-// hook manages both state and api
 export const useAuth = () => {
-  const context = useContext(AuthContext);
-  const { user, setUser, loading, setLoading } = context;
+  const { user, setUser, loading, setLoading } = useContext(AuthContext);
 
   const handleLogin = async ({ email, password }) => {
     setLoading(true);
-    const data = await login(email, password);
-    setUser(data.user);
-    setLoading(false);
-  };
-  const handleLogout = async () => {
-    setLoading(true);
-    const data = await logout();
-    setUser(null);
-    setLoading(false);
-  };
-  const handleRegister = async ({ email, password }) => {
-    setLoading(true);
-    const data = await login(email, password);
-    setUser(data.user);
-    setLoading(false);
+
+    try {
+      const data = await login({ email, password });
+      setUser(data.user);
+      return true;
+    } catch (error) {
+      console.error(error.response?.data?.message || error.message);
+      return false;
+    } finally {
+      setLoading(false);
+    }
   };
 
-  return { user, loading, handleLogin, handleLogout, handleRegister };
+  const handleRegister = async ({ name, email, password }) => {
+    setLoading(true);
+
+    try {
+      const data = await register({ name, email, password });
+      setUser(data.user);
+      return true;
+    } catch (error) {
+      console.error(error.response?.data?.message || error.message);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    setLoading(true);
+
+    try {
+      await logout();
+      setUser(null);
+      return true;
+    } catch (error) {
+      console.error(error.response?.data?.message || error.message);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const getAndSetUser = async () => {
+      try {
+        const data = await getMe();
+        setUser(data.user);
+      } catch (error) {
+        if (error.response?.status === 401) {
+          setUser(null);
+        } else {
+          console.error("Error fetching user:", error);
+        }
+      }
+    };
+
+    getAndSetUser();
+  }, [setUser]);
+
+  return {
+    user,
+    loading,
+    handleLogin,
+    handleLogout,
+    handleRegister,
+  };
 };
