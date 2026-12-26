@@ -61,11 +61,13 @@ export const useAuth = () => {
         } else {
           console.error("Error fetching user:", error);
         }
+      } finally {
+        setLoading(false);
       }
     };
 
     getAndSetUser();
-  }, [setUser]);
+  }, [setUser, setLoading]);
 
   return {
     user,

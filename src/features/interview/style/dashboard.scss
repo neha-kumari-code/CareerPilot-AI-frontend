@@ -1,0 +1,294 @@
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$border: #2a3348;
+$text: #e6edf3;
+$muted: #8b949e;
+$accent: #ff2d78;
+
+.dashboard {
+  min-height: 100vh;
+  padding: 0 6%;
+  background: $bg-page;
+  color: $text;
+  font-family: system-ui, sans-serif;
+
+  .dashboard-header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $border;
+  }
+
+  .dashboard-brand,
+  .dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  .brand-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: $accent;
+    color: white;
+    font-size: 20px;
+  }
+
+  .user-name {
+    color: $muted;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .logout-btn {
+    padding: 9px 16px;
+    background: transparent;
+    color: $text;
+    border: 1px solid $border;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+
+  .dashboard-welcome {
+    padding: 55px 0 30px;
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(28px, 4vw, 42px);
+
+      span {
+        color: $accent;
+      }
+    }
+
+    p {
+      color: $muted;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .dashboard-eyebrow {
+      color: $accent;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+  }
+
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 55px;
+  }
+
+  .stat-card {
+    padding: 22px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+
+    span,
+    small {
+      display: block;
+      color: $muted;
+    }
+
+    strong {
+      display: block;
+      margin: 12px 0 5px;
+      font-size: 28px;
+    }
+
+    small {
+      font-size: 12px;
+    }
+  }
+
+  .section-heading,
+  .dashboard-recent > div:first-child {
+    margin-bottom: 22px;
+
+    h2 {
+      margin-bottom: 7px;
+      font-size: 22px;
+    }
+
+    p {
+      color: $muted;
+      font-size: 14px;
+    }
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .feature-card {
+    min-height: 230px;
+    padding: 22px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      border-color: $accent;
+      outline: none;
+    }
+
+    .feature-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .feature-icon {
+      font-size: 28px;
+    }
+
+    .feature-arrow {
+      color: $muted;
+      font-size: 20px;
+    }
+
+    .feature-category {
+      color: $accent;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    p {
+      min-height: 65px;
+      color: $muted;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .feature-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: $accent;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+
+  .dashboard-recent {
+    margin: 55px 0;
+  }
+
+  .empty-state {
+    padding: 35px;
+    text-align: center;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+
+    > span {
+      font-size: 32px;
+    }
+
+    h3 {
+      margin: 12px 0;
+    }
+
+    p {
+      color: $muted;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 11px 18px;
+      background: $accent;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  }
+
+  .recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 9px;
+    color: $text;
+    text-align: left;
+    cursor: pointer;
+
+    span:nth-child(2) {
+      flex: 1;
+    }
+
+    span:last-child {
+      color: $accent;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    .feature-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 0 5%;
+
+    .dashboard-user {
+      gap: 7px;
+    }
+
+    .user-name {
+      display: none;
+    }
+
+    .dashboard-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+      padding-top: 35px;
+    }
+  }
+}

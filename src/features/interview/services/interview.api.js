@@ -43,3 +43,38 @@ export const generateResumePDF = async ({ interviewReportId }) => {
   );
   return response.data;
 };
+
+export const createCustomInterview = async (interviewData) => {
+  const response = await api.post("/api/custom-interviews", interviewData);
+  return response.data;
+};
+
+export const getAllCustomInterviews = async () => {
+  const response = await api.get("/api/custom-interviews");
+  return response.data;
+};
+
+export const getCustomInterviewById = async (interviewId) => {
+  const response = await api.get(`/api/custom-interviews/${interviewId}`);
+  return response.data;
+};
+
+export const generateCustomInterviewQuestions = async (interviewId) => {
+  const response = await api.post(
+    `/api/custom-interviews/${interviewId}/generate-questions`,
+  );
+
+  return response.data;
+};
+
+export const saveCustomInterviewTranscript = async (
+  interviewId,
+  transcript,
+) => {
+  const response = await api.patch(
+    `/api/custom-interviews/${interviewId}/transcript`,
+    { transcript },
+  );
+
+  return response.data;
+};

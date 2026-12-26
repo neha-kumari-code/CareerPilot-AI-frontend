@@ -112,12 +112,40 @@ export const useInterview = () => {
   };
 
   useEffect(() => {
-    if (!interviewId) {
-      getAllReports();
-    } else {
-      getReportById(interviewId);
-    }
-  }, [interviewId]);
+    let isActive = true;
+
+    const loadInterviewData = async () => {
+      setLoading(true);
+
+      try {
+        if (!interviewId) {
+          const data = await getAllReports();
+
+          if (isActive) {
+            setReports(data.reports);
+          }
+        } else {
+          const data = await getReportById(interviewId);
+
+          if (isActive) {
+            setReport(data.interviewReport);
+          }
+        }
+      } catch (error) {
+        console.error(error.response?.data?.message || error.message);
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadInterviewData();
+
+    return () => {
+      isActive = false;
+    };
+  }, [interviewId, setLoading, setReports, setReport]);
   return {
     loading,
     report,
